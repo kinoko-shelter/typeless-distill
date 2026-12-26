@@ -175,8 +175,10 @@ ln -s "$(pwd)/skills/typeless-distill" ~/.agents/skills/typeless-distill
 
 ---
 
-## Contributing & License
+## Contributing, Acknowledgements & License
 
 Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
+
+Special thanks to the **[LINUX DO](https://linux.do)** community for inspiration, feedback, and open-source support.
 
 This project is open-sourced under the **[MIT License](LICENSE)** — free to use, modify, and distribute.
