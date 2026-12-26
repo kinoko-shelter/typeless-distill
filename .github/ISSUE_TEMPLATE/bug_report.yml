@@ -1,0 +1,28 @@
+name: Bug Report
+description: Report a problem with database discovery, extraction, packaging, or HTML report rendering
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please **never paste personal transcripts, private emails, phone numbers, or real `typeless.db` files** into public issues.
+  - type: input
+    id: env
+    attributes:
+      label: Operating System & Python Version
+      placeholder: "e.g., macOS 15.2 / Python 3.12.4"
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Command & Steps to Reproduce
+      placeholder: "e.g., typeless-distill locate --scan"
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected vs Actual Behavior
+    validations:
+      required: true

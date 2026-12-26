@@ -1,0 +1,17 @@
+name: Feature Request
+description: Suggest a new exporter target, metric, or Phase 2 audio replay enhancement
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      placeholder: "Describe the workflow or target tool you want supported."
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+    validations:
+      required: true

@@ -1,116 +1,163 @@
-# typeless-distill
+<p align="center">
+  <img src="docs/assets/logo.svg" alt="typeless-distill logo" width="88" height="88" />
+</p>
 
-> Distill your personal speaking & writing habits from local **Typeless** history into reusable prompts for third-party AI Agents, importable `.zip` style packs (OpenLess v1 compatible), personal hotword dictionaries, and a standalone interactive visual HTML report — **100% local, zero external API keys, pure Python standard library**.
+<h1 align="center">typeless-distill</h1>
 
-[中文文档 (README.zh.md)](README.zh.md) · [中文详细指南 (USAGE.zh.md)](USAGE.zh.md)
+<p align="center">
+  <strong>Turn your local Typeless voice history into portable AI Agent prompts, third-party style packs (.zip), personal dictionaries, and executive visual reports.</strong>
+</p>
+
+<p align="center">
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-2ea44f?style=flat-square" /></a>
+  <a href="https://github.com/kinoko-shelter/typeless-distill/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/kinoko-shelter/typeless-distill/ci.yml?style=flat-square&label=CI" /></a>
+  <img alt="Python 3.10+" src="https://img.shields.io/badge/Python-3.10%2B-3776ab?style=flat-square&logo=python&logoColor=white" />
+  <img alt="Zero Dependencies" src="https://img.shields.io/badge/Dependencies-Zero%20(Stdlib%20Only)-0891b2?style=flat-square" />
+  <img alt="Agent Native" src="https://img.shields.io/badge/Agent--Native-Zero%20API%20Key-4f46e5?style=flat-square" />
+</p>
+
+<p align="center">
+  <strong>English</strong> · <a href="README.zh.md">简体中文</a> · <a href="USAGE.zh.md">中文详细指南</a> · <a href="CHANGELOG.md">Changelog</a> · <a href="CONTRIBUTING.md">Contributing</a>
+</p>
+
+---
+
+## Easiest Way to Use: Just Hand This Repo to Your AI
+
+**No API key setup. No manual config. No dependency hell.**  
+If you already use **Claude Code, Antigravity, Cursor, Codex, or OpenCode**, copy and paste this single message into your AI Agent:
+
+> Please read `https://github.com/kinoko-shelter/typeless-distill` (especially `skills/typeless-distill/SKILL.md`), clone or install it locally, locate my local Typeless database, scrub sensitive info locally, distill my speaking & writing habits, and build my `style-pack.zip`, third-party `agent-prompt.md`, `dictionary.json`, and visual `report.html`.
+
+Your AI Agent will automatically:
+1. Discover your local `typeless.db` (even if it lives in a non-default folder or backup drive).
+2. Read an isolated read-only snapshot, scrub PII locally, and compute your quantitative style fingerprint.
+3. Distill your personal habits directly with your current Agent brain and bundle every ready-to-import artifact into `local_output/`.
+
+---
+
+## Visual Report Preview
+
+`typeless-distill` generates a **single-file, zero-CDN, printable HTML diagnostic report** with a 6-axis style radar chart, punctuation & layout meters, 24-hour & daily cadence charts, hotword wall, light/dark toggle, and an interactive prompt workbench.
+
+> *Screenshots below are generated from 100% synthetic demo data — zero personal transcripts.*
+
+<table>
+  <tr>
+    <td width="50%">
+      <img src="docs/assets/report-preview-light.png" alt="Executive Light Theme Report Preview" />
+      <p align="center"><sub>Executive Report · Light Theme & 6-Axis Style Radar</sub></p>
+    </td>
+    <td width="50%">
+      <img src="docs/assets/report-preview-dark.png" alt="Executive Dark Theme Report Preview" />
+      <p align="center"><sub>Executive Report · One-Click Dark Theme</sub></p>
+    </td>
+  </tr>
+</table>
 
 ---
 
 ## Why `typeless-distill`?
 
-Many people loved Typeless during its free tier because it gradually felt like it "understood how you talk", but moved on to open-source or third-party tools (such as **OpenLess**, **Claude Code**, **Cursor**, **Antigravity**, etc.) due to subscription costs.
+Many users built hundreds of voice transcripts during Typeless's free tier and grew attached to how well it matched their tone, punctuation, and terminology — before migrating to open-source tools like **[OpenLess](https://github.com/Open-Less/openless)** or everyday AI Agents due to subscription costs.
 
-Your historical transcripts are still sitting quietly inside your local `typeless.db`. **`typeless-distill`** turns that stranded history into portable, structured personal intelligence:
+Your historical transcripts still sit locally in `typeless.db`. **`typeless-distill`** unlocks that stranded personal context cleanly and safely:
 
-- **Agent-Native (Zero API Key Setup)**: Ships as a standard **Agent Skill** (`skills/typeless-distill/SKILL.md`) paired with a zero-dependency local Python engine. Your existing AI Agent does the deep semantic distillation directly — no extra LLM keys or proxy server needed.
-- **Smart Cross-Platform DB Discovery**: Because everyone's Typeless folder may live in different paths or backups, `locate` automatically checks OS default paths (macOS / Windows / Linux / WSL), supports bounded directory scanning (`--scan`), custom `--search-root`, or direct `--db` file/folder paths, and verifies SQLite schemas read-only (supporting both `history_v2` and legacy `history`).
-- **Privacy First**: Opens an isolated temporary snapshot in SQLite `mode=ro` (never locks or touches Typeless) and automatically scrubs emails, phone numbers, API keys, Bearer tokens, IPs, ID numbers, and optional custom sensitive terms locally.
-- **Rich Visual Analytics Report (`report.html`)**: Single-file, offline-ready HTML report with embedded SVG charts (24h rhythm, daily trend, weekday activity, length distribution), typography & punctuation fingerprint meters, hotword tag cloud, and one-click copy tabs for all distilled prompts.
-- **Third-Party Ready Exports**:
-  - `style-pack.zip` — Strictly validated against the OpenLess `StylePackArchiveManifest` v1 spec (`manifest.json` + `prompt.md` + `examples.json`) for one-click import.
-  - `agent-prompt.md` — Personal communication preferences & terminology context for `CLAUDE.md`, `AGENTS.md`, Cursor Rules, or Custom Instructions.
-  - `voice-polish-prompt.md` — Standalone voice post-processing system prompt (with `{{HOTWORDS}}` slot).
-  - `dictionary.json` & `correction-rules.json` — Curated personal hotword dictionary & correction rules.
+| Dimension | `typeless-distill` | Hand-writing Prompts | Traditional LLM Wrapper Scripts |
+| --- | --- | --- | --- |
+| **Extra LLM API Key** | **None** — reuses your existing AI Agent | None | Requires separate API key & billing |
+| **Runtime Dependencies** | **Zero** (Pure Python 3.10+ stdlib) | N/A | Heavy SDK / pip stack |
+| **Style Accuracy** | Quantitatively measured across full DB | Guesswork / incomplete | Context overflow on large history |
+| **Database Discovery** | Auto-probing + bounded scan + custom `--db` | Manual | Hardcoded single OS path |
+| **Privacy & Safety** | Isolated read-only copy + local PII scrubber | Manual | Often sends raw unredacted rows |
+| **Third-Party Output** | OpenLess v1 `.zip` + Agent Prompt + HTML Report | Plain text only | Plain text only |
 
 ---
 
-## Architecture (3-Step Pipeline)
+## Architecture
 
-```text
-Local Typeless DB (typeless.db, read-only copy, history_v2 + history)
-   │
-   ▼  1. typeless-distill extract (Pure local Python · 0 tokens)
-   │     • Auto-locate / scan DB across custom folders
-   │     • Local PII redaction
-   │     • Quantitative fingerprint (punctuation, Pangu spacing, paragraphing, lists, hotwords)
-   │     • 6-bucket stratified sampling → distill_bundle.json
-   │
-   ▼  2. Your AI Agent reads SKILL.md + distill_bundle.json
-   │     • Deeply distills personal style rules, domain terminology, and dual prompts
-   │     • Outputs distilled_result.json
-   │
-   ▼  3. typeless-distill build
-         ├── style-pack.zip           (Import directly into OpenLess / compatible tools)
-         ├── agent-prompt.md          (Paste into any third-party AI Agent)
-         ├── voice-polish-prompt.md   (Universal voice post-processing prompt)
-         ├── dictionary.json          (Curated personal hotword dictionary)
-         ├── correction-rules.json    (Homophone / ASR correction rules)
-         └── report.html              (Interactive visual analytics report)
+```mermaid
+flowchart LR
+    DB[("Local Typeless DB<br/>history_v2 + history")] -->|Read-only temp copy| EXT["1. Extract & Scrub<br/>locator · redactor · analyzer"]
+    EXT -->|"distill_bundle.json<br/>(Stats + 6-Bucket Sample)"| AGENT["2. Your AI Agent<br/>follows SKILL.md<br/>(Zero API Key)"]
+    AGENT -->|distilled_result.json| BUILD["3. Build & Verify<br/>packager · report_html"]
+    BUILD --> ZIP["style-pack.zip<br/>(OpenLess v1 Ready)"]
+    BUILD --> AP["agent-prompt.md<br/>(CLAUDE.md / Cursor)"]
+    BUILD --> VP["voice-polish-prompt.md<br/>+ dictionary.json"]
+    BUILD --> HTML["report.html<br/>(Offline Interactive UI)"]
 ```
 
 ---
 
-## Quick Start
+## Deliverables & Where to Import Them
 
-Requires **Python 3.10+** (zero third-party runtime dependencies).
+All generated files are placed in `local_output/` (ignored by `.gitignore` by default):
 
-### Option A: Use with Your AI Agent (Recommended)
+| Artifact | Purpose & How to Use |
+| --- | --- |
+| `report.html` | **Interactive Visual Analytics Report** — double-click to open offline in any browser; switch Light/Dark theme, print to PDF, or copy/download prompts. |
+| `style-pack.zip` | **Third-Party Style Pack** — strictly validated against OpenLess `StylePackArchiveManifest` v1 (`manifest.json` + `prompt.md` + `examples.json`). Import directly in OpenLess → Style Packs → Import ZIP. |
+| `agent-prompt.md` | **Third-Party AI Agent Prompt** — paste into `CLAUDE.md`, `AGENTS.md`, Cursor Rules, Antigravity Rules, or ChatGPT Custom Instructions. |
+| `voice-polish-prompt.md` | **Universal Voice Post-Processing Prompt** — works with any ASR + LLM dictation pipeline (includes `{{HOTWORDS}}` slot). |
+| `dictionary.json` | **Curated Personal Hotwords** — high-frequency domain terms, acronyms, and exact capitalization. |
+| `correction-rules.json` | **Homophone / ASR Correction Rules** — ready for manual rules now and automatic audio-replay mining in Phase 2. |
 
-1. Install the package locally (or run directly with `PYTHONPATH=src python3 -m typeless_distill`):
-   ```bash
-   pip install -e .
-   ```
-2. Copy or symlink `skills/typeless-distill` into your Agent's skills directory (e.g. `~/.agents/skills/typeless-distill` or `.claude/skills/typeless-distill`).
-3. Ask your Agent:
-   > "Use `typeless-distill` to locate my local Typeless database, analyze my expression habits, build an importable style-pack `.zip`, an Agent prompt, and open the visual report."
+---
 
-### Option B: Run Standalone CLI (Instant Baseline + Visual Report)
+## Manual CLI Usage (Optional)
 
-```bash
-# 1. Locate Typeless database(s) on your machine (add --scan if moved to a non-default folder)
-typeless-distill locate --scan
-
-# 2. Quick terminal overview without writing files
-typeless-distill inspect
-
-# 3. Extract scrubbed bundle for Agent distillation
-typeless-distill extract -o local_output/distill_bundle.json
-
-# 4. Build all deliverables (works with or without --distilled)
-typeless-distill build \
-  --bundle local_output/distill_bundle.json \
-  --distilled local_output/distilled_result.json \
-  -o local_output
-
-# 5. Validate exported third-party style-pack ZIP
-typeless-distill verify-zip local_output/style-pack.zip
-```
-
-If your database is in a custom or backup directory:
+Requires **Python 3.10+** (zero third-party packages).
 
 ```bash
-typeless-distill extract --db "/path/to/your/Typeless" -o local_output/distill_bundle.json
-# or search inside a specific directory tree:
-typeless-distill locate --search-root "/Volumes/Backup" --scan
+# Install directly from GitHub
+pip install git+https://github.com/kinoko-shelter/typeless-distill.git
+
+# Or clone locally
+git clone https://github.com/kinoko-shelter/typeless-distill.git
+cd typeless-distill
+pip install -e . --no-build-isolation --no-deps
 ```
+
+### Install as a Reusable Agent Skill
+
+```bash
+# Universal Agent skills folder (Antigravity / Codex / Claude Code)
+ln -s "$(pwd)/skills/typeless-distill" ~/.agents/skills/typeless-distill
+```
+
+### CLI Command Reference
+
+| Command | Description |
+| --- | --- |
+| `typeless-distill locate --scan` | Auto-discover & schema-verify `typeless.db` across default OS paths or custom folders (`--search-root`). |
+| `typeless-distill inspect [--db PATH]` | Print a zero-write terminal summary of records, punctuation/layout ratios, and top terms. |
+| `typeless-distill extract -o local_output/distill_bundle.json` | Extract, scrub PII locally, compute style fingerprints, and take a 6-bucket stratified sample. |
+| `typeless-distill build --bundle ... [--distilled ...] -o local_output` | Export `style-pack.zip`, prompts, `dictionary.json`, `correction-rules.json`, and `report.html`. |
+| `typeless-distill report -o local_output/report.html` | Shortcut to render a standalone HTML visual report directly. |
+| `typeless-distill verify-zip local_output/style-pack.zip` | Validate an exported `.zip` against OpenLess v1 archive schema & size budgets. |
+
+> **Non-default database folder?** Pass `--db "/path/to/Typeless"` (file or directory), `--search-root "/Volumes/Backup" --scan`, or set `TYPELESS_DB_PATH`.
+
+---
+
+## Privacy & Security Guarantees
+
+1. **Read-Only Isolated Snapshot**: Every run copies `typeless.db` (+ WAL/SHM) to a temporary folder and opens it with SQLite `mode=ro`. Your Typeless app is never locked or modified.
+2. **Encrypted Fields Untouched**: Internal encrypted blobs (`audio_context`, `debug_info`) are skipped by design.
+3. **Local PII Redaction On by Default**: Automatically scrubs API keys, Bearer tokens, secret URL parameters, emails, phone numbers, ID numbers, IPv4 addresses, plus optional `--redact-word` entries before creating any bundle.
+4. **Zero Telemetry / Zero External CDN**: Neither the CLI nor `report.html` makes any network request.
 
 ---
 
 ## Roadmap
 
-- [x] **Phase 1 (MVP)**: Cross-platform DB locator & bounded scanner, read-only `history_v2` + `history` extraction, local PII redactor, quantitative style fingerprint analyzer, Agent Skill (`SKILL.md`), OpenLess v1 `.zip` exporter + validator, standalone visual HTML report.
-- [ ] **Phase 2 (Audio Replay Distillation)**: Optional replay of local `Recordings/*.ogg` through your target ASR engine (SenseVoice / Whisper / Doubao ASR) to construct true `(raw_asr, refined_text)` pairs — automatically mining personalized homophone correction rules, real few-shot examples, and alignment eval scores.
+- [x] **v0.1.0 (MVP)**: Cross-platform DB locator & bounded scanner, read-only `history_v2` + `history` extraction, local PII redactor, quantitative style analyzer, Agent Skill (`SKILL.md`), OpenLess v1 `.zip` packager + validator, executive standalone HTML report.
+- [ ] **v0.2.0 (Audio Replay Distillation)**: Optional replay of local `Recordings/*.ogg` against your target ASR engine (SenseVoice / Whisper / Doubao ASR) to construct real `(raw_asr, refined_text)` pairs — automatically mining homophone correction rules, authentic few-shot examples, and alignment scores.
 
 ---
 
-## Development & Tests
+## Contributing & License
 
-```bash
-python3 -m unittest discover -s tests -v
-```
+Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
 
-> **Privacy Reminder**: Never commit `*.db`, `*.ogg`, `distill_bundle.json`, `distilled_result.json`, or `local_output/`. All of these are blocked by `.gitignore`.
-
-## License
-
-[MIT](LICENSE)
+This project is open-sourced under the **[MIT License](LICENSE)** — free to use, modify, and distribute.

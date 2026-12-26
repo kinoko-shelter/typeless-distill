@@ -2,11 +2,19 @@
 
 本指南面向希望将本地 **Typeless** 历史语音记录蒸馏为**第三方 AI Agent 个人习惯提示词**、**可导入第三方（如 OpenLess）的风格包 `.zip`** 以及**可视化分析报告**的用户。
 
-> 全程 **100% 本地只读运行**，不需要任何外部大模型 API Key，仅需 **Python 3.10+**（纯标准库，零第三方依赖）。
+> 全程 **100% 本地只读运行**，不需要任何外部大模型 API Key，仅需 **Python 3.10+**（纯标准库，零第三方依赖），基于 **MIT License** 开源。
 
 ---
 
-## 一、快速安装
+## 零门槛推荐：直接把 GitHub 链接发给你的 AI
+
+如果你已经在使用 **Claude Code / Antigravity / Cursor / Codex / OpenCode**，甚至不需要自己克隆和敲命令，直接把下面这句话发给你的 AI 即可：
+
+> 请先阅读 `https://github.com/kinoko-shelter/typeless-distill` 和 `skills/typeless-distill/SKILL.md`，帮我把项目拉到本地，自动查找我电脑上的 Typeless 数据库，在本地脱敏分析我的个人表达习惯，并帮我生成 `style-pack.zip`、给第三方 AI Agent 用的 `agent-prompt.md`、`dictionary.json` 和可视化报告 `report.html`。
+
+---
+
+## 一、手动安装（可选）
 
 在仓库根目录执行（任选一种方式）：
 
