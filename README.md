@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <strong>English</strong> · <a href="README.zh.md">简体中文</a> · <a href="USAGE.zh.md">中文详细指南</a> · <a href="CHANGELOG.md">Changelog</a> · <a href="CONTRIBUTING.md">Contributing</a>
+  <strong>English</strong> · <a href="README.zh.md">简体中文</a> · <a href="examples/README.md">Real-World Cases</a> · <a href="USAGE.zh.md">中文详细指南</a> · <a href="CHANGELOG.md">Changelog</a> · <a href="CONTRIBUTING.md">Contributing</a>
 </p>
 
 ---
@@ -33,6 +33,25 @@ Your AI Agent will automatically:
 1. Discover your local `typeless.db` (even if it lives in a non-default folder or backup drive).
 2. Read an isolated read-only snapshot, scrub PII locally, and compute your quantitative style fingerprint.
 3. Distill your personal habits directly with your current Agent brain and bundle every ready-to-import artifact into `local_output/`.
+
+---
+
+## Real-World Cases (Before vs After)
+
+Here is how a 35-second rambling dictation transforms with a **generic default prompt** vs a **distilled personal style pack** (synthetic developer example):
+
+> **Raw ASR Transcript**:  
+> *"uh this refactor has three main goals first bring API P99 latency under 150ms then second add a read-only snapshot for SQLite to avoid locking—wait no copy to a temp file first then open read-only and third clean up legacy Redis keys oh and send me the benchmark diff when done"*
+
+| ❌ Generic Default Polish (Stiff & Wall-of-Text) | ✅ `typeless-distill` Personal Style Pack |
+| --- | --- |
+| This refactoring primarily encompasses three core objectives: first, optimizing the interface P99 latency to below 150 milliseconds; second, copying SQLite to a temporary file before opening in read-only mode to prevent table locking; finally, cleaning up legacy Redis cache keys. Upon completion, please be sure to send me the benchmark comparison report. | Three goals for this refactor:<br><br>1. Push API P99 latency under 150ms<br>2. Copy SQLite to a temp file before opening read-only to avoid locks<br>3. Clean up legacy Redis cache keys<br><br>Send me the benchmark diff once it's done |
+
+**Explore Full End-to-End Cases in [`examples/`](examples/README.md)**:
+- **[Case 1 · Developer → OpenLess + Coding Agent](examples/case-1-developer-openless.md)**: Distilling a direct, list-friendly style pack & `CLAUDE.md` rules from 260 engineering transcripts.
+- **[Case 2 · PM / Ops → Third-Party AI Agents](examples/case-2-pm-third-party-agent.md)**: Before vs After AI replies once `agent-prompt.md` is added to Custom Instructions.
+- **[Case 3 · Custom Backup Folder + Local PII Redaction](examples/case-3-backup-redaction-migration.md)**: Discovering `typeless.db` on an external drive (`--search-root --scan`) and scrubbing custom project names (`--redact-word`).
+- **[Reference Schema (`sample-distilled-result.json`)](examples/sample-distilled-result.json)**: Ready-to-inspect JSON payload compatible with `typeless-distill build`.
 
 ---
 

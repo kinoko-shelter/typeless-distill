@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <a href="README.md">English</a> · <strong>简体中文</strong> · <a href="USAGE.zh.md">详细使用指南</a> · <a href="CHANGELOG.md">更新日志</a> · <a href="CONTRIBUTING.md">参与贡献</a>
+  <a href="README.md">English</a> · <strong>简体中文</strong> · <a href="examples/README.md">实际案例 (Cases)</a> · <a href="USAGE.zh.md">详细使用指南</a> · <a href="CHANGELOG.md">更新日志</a> · <a href="CONTRIBUTING.md">参与贡献</a>
 </p>
 
 ---
@@ -33,6 +33,25 @@
 1. 自动扫描并定位你电脑里的 `typeless.db`（即使不在默认目录或放在备份文件夹也能找到）。
 2. 以只读副本提取数据、本地脱敏敏感信息，并计算全量量化风格指纹。
 3. 直接调用你当前 AI 的大脑完成个人习惯蒸馏，并把所有成品打包输出到 `local_output/`。
+
+---
+
+## 实际使用案例（Before vs After）
+
+下面看一段 35 秒的随口语音转写，用**通用默认润色** vs 导入 **`typeless-distill` 蒸馏后的风格包** 的真实对比（合成示例）：
+
+> **原始语音转写**：  
+> 呃这次重构主要有三个目标啊，第一是把那个 API 的 P99 延迟压到150毫秒以内，然后第二给 SQLite 查询加上只读快照防止锁表，呃不对，应该是先拷贝临时副本再只读打开，然后第三清理掉旧版的 Redis 缓存键。跑完之后别忘了把压测对比数据发我一下。
+
+| ❌ 通用默认润色（AI 公文腔 + 糊成一坨） | ✅ `typeless-distill` 蒸馏风格包（贴合本人口吻） |
+| --- | --- |
+| 本次重构主要包括以下三个核心目标：首先，将接口的P99延迟优化至150毫秒以内；其次，为SQLite查询增加临时副本并采用只读方式打开，以避免锁表问题；最后，清理旧版本的Redis缓存键。测试完成后，请务必将压力测试对比数据发送给我。 | 这次重构主要有三个目标：<br><br>1. 把 API 的 P99 延迟压到 150ms 以内<br>2. 给 SQLite 查询先拷贝临时副本再只读打开，防止锁表<br>3. 清理旧版 Redis 缓存键<br><br>跑完别忘了把压测对比发我 |
+
+**更多完整场景 Case（均含完整流程与对比）**：
+- **[Case 1 · 开发者迁移到 OpenLess + 编程 Agent](examples/case-1-developer-openless.md)**：从 260 条开发口述中蒸馏出直白无句号风格包与 `CLAUDE.md` 协作规则。
+- **[Case 2 · 产品经理给第三方 AI Agent 注入沟通偏好](examples/case-2-pm-third-party-agent.md)**：注入 `agent-prompt.md` 后，AI 告别 600 字客套废话、自动按「结论先行 + 要点列表」回复。
+- **[Case 3 · 从非默认备份盘搜库 + 自定义敏感词脱敏](examples/case-3-backup-redaction-migration.md)**：使用 `--search-root --scan` 和 `--redact-word` 安全迁移备份数据库。
+- **[标准输出结构参考 (`sample-distilled-result.json`)](examples/sample-distilled-result.json)**：可直接配合 `typeless-distill build` 试跑的标准 Schema 样例。
 
 ---
 
