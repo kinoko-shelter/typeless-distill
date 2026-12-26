@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "typeless-distill"
+version = "0.1.0"
+description = "Distill personal speaking & writing habits from local Typeless history into reusable prompts, third-party style packs (.zip), dictionaries, and visual analytics reports — Agent-native, zero API key required."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+  { name = "typeless-distill contributors" }
+]
+keywords = [
+  "typeless",
+  "voice-input",
+  "prompt-engineering",
+  "agent-skill",
+  "openless",
+  "style-pack",
+  "persona",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Utilities",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/kinoko-shelter/typeless-distill"
+Repository = "https://github.com/kinoko-shelter/typeless-distill"
+Issues = "https://github.com/kinoko-shelter/typeless-distill/issues"
+
+[project.scripts]
+typeless-distill = "typeless_distill.cli:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
